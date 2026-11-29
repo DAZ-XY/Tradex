@@ -3,6 +3,7 @@
   const header = document.querySelector('#header');
   const message = document.getElementById('hero-description');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width:680px), (max-width:1024px) and (pointer:coarse)');
   const stories = [...document.querySelectorAll('.studio-story')].map(section => ({
     section, scene:section.querySelector('.studio-scene'), slides:[...section.querySelectorAll('.studio-slide')],
     links:[...section.querySelectorAll('[data-story-select]')], active:-1, sticky:false, step:0,
@@ -33,7 +34,7 @@
       slide.toggleAttribute('data-active', i === index);
       slide.toggleAttribute('data-past', story.section.id === 'data-and-people' && i < index);
       slide.toggleAttribute('data-future', story.section.id === 'data-and-people' && i > index);
-      slide.inert = story.sticky && (story.section.id === 'data-and-people' ? i > index : i !== index);
+      slide.inert = (story.sticky || story.mobile) && (story.section.id === 'data-and-people' ? i > index : i !== index);
       slide.querySelector('.portal-fragment')?.toggleAttribute('data-portal-current',i === index);
     });
     story.links.forEach(link => {
@@ -46,6 +47,21 @@
     layoutFrame = 0;
     for (const story of stories) {
       const {section,scene,slides} = story;
+      const mobile = compact.matches && section.id !== 'data-and-people';
+      const changed = story.mobile !== mobile;
+      story.mobile = mobile;
+      section.toggleAttribute('data-mobile-story',mobile);
+      if (compact.matches) {
+        story.sticky = false;
+        story.pinTop = header.offsetHeight;
+        section.removeAttribute('data-sticky');
+        section.style.removeProperty('--dossier-pin-top');
+        const previous = Math.max(0,story.active);
+        if (changed || story.active < 0) { story.active = -1; activate(story,previous); }
+        slides.forEach((slide,i) => slide.inert = mobile && i !== story.active);
+        continue;
+      }
+      if (changed) { story.active = -1; activate(story,0); }
       const viewport = document.documentElement.clientHeight;
       const dossierSequence = section.id === 'data-and-people';
       const valueChainSequence = section.id === 'services' && !reduced.matches;
@@ -83,6 +99,7 @@
     frame = 0;
     for (const story of stories) {
       const {section,slides} = story;
+      if (compact.matches) continue;
       const bounds = section.getBoundingClientRect();
       if (bounds.bottom < 0 || bounds.top > innerHeight) continue;
       const phase = story.sticky ? clamp((scrollY - start(story)) / story.step,0,slides.length - 1) : flowPosition(story);
@@ -102,6 +119,11 @@
   }
 
   function go(story, index) {
+    if (story.mobile) {
+      activate(story,index);
+      story.section.style.setProperty('--studio-phase',(index / Math.max(1,story.slides.length-1)).toFixed(3));
+      return;
+    }
     window.scrollTo({top:Math.max(0,anchor(story,index)),behavior:'instant'});
     activate(story,index);
     requestPaint();
@@ -112,6 +134,7 @@
     const story = stories.find(item => item.section === destination || item.section.contains(destination));
     if (!story) return;
     const index = story.slides.indexOf(destination);
+    if (story.mobile && index >= 0) { activate(story,index); return start(story); }
     return index >= 0 ? anchor(story,index) : start(story);
   };
 
@@ -142,6 +165,7 @@
   window.addEventListener('scroll',requestPaint,{passive:true});
   window.addEventListener('resize',queueLayout,{passive:true});
   reduced.addEventListener('change',queueLayout);
+  compact.addEventListener('change',queueLayout);
   document.fonts?.ready.then(queueLayout);
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(queueLayout);

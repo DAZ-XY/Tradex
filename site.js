@@ -4,6 +4,7 @@
   const settings = config.motion;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileHero = matchMedia('(max-width: 720px)');
+  const mobileFlow = matchMedia('(max-width:680px), (max-width:1024px) and (pointer:coarse)');
   const compactNav = matchMedia('(max-width: 1024px)');
   const fullScenes = matchMedia('(min-width: 921px) and (min-height: 700px)');
   const by = (selector, scope = document) => scope.querySelector(selector);
@@ -185,7 +186,7 @@
     for (const scene of scenes.values()) {
       const needsDesktop = scene.sequence.length || scene.study.length
         || scene.future || scene.element.id === 'compound';
-      const canPin = scene.stage && motion && (scene.element !== hero || viewHeight >= 580)
+      const canPin = scene.stage && motion && !(scene.element === hero && mobileFlow.matches) && (scene.element !== hero || viewHeight >= 580)
         && (!needsDesktop || fullScenes.matches);
       scene.element.classList.toggle('is-pinned', Boolean(canPin));
       scene.inset = 0;
@@ -213,6 +214,18 @@
   }
 
   function updateHero(progress, pinned, y, top, bottom) {
+    if (mobileFlow.matches) {
+      heroStage.style.setProperty('--hero-art-reveal','1');
+      heroStage.style.setProperty('--media-clip','0%');
+      heroStage.style.setProperty('--media-y','0%');
+      heroStage.style.setProperty('--headline-y','0px');
+      heroParts.forEach(part => { setReveal(part,1); part.style.setProperty('--summary-lift','0px'); if (part.classList.contains('action-row')) part.inert=false; });
+      const away = heroMedia.getBoundingClientRect().bottom <= 0 || top >= y + viewHeight;
+      heroMedia.classList.toggle('is-away',away);
+      updatePlayback(heroVideo,!away);
+      header.classList.toggle('is-solid',y>22);
+      return;
+    }
     const initialFlow = !pinned && !reduceMotion.matches;
     const heroProgress = initialFlow ? clamp((y - top) / Math.max(1, viewHeight * .9)) : progress;
     const departure = reduceMotion.matches ? 0 : smooth(ramp(heroProgress, 0, settings.heroClearAt));
@@ -542,7 +555,7 @@
       trigger.addEventListener('pointerdown', event => { pressType = event.pointerType; });
       trigger.addEventListener('click', event => {
         if (event.detail === 0) openProfile(record);
-        else if (pressType === 'touch') {
+        else if (pressType === 'touch' || mobileFlow.matches) {
           if (activeProfile === record) closeProfile();
           else openProfile(record);
         }
@@ -564,6 +577,7 @@
     record.panel.inert = false;
     record.person.classList.add('is-expanded');
     record.trigger.setAttribute('aria-expanded', 'true');
+    if (mobileFlow.matches) requestAnimationFrame(measureMotion);
   }
 
   function closeProfile(restoreFocus = false) {
@@ -573,6 +587,7 @@
     panel.inert = true;
     person.classList.remove('is-expanded');
     trigger.setAttribute('aria-expanded', 'false');
+    if (mobileFlow.matches) requestAnimationFrame(measureMotion);
     if (restoreFocus) {
       ignoreProfileFocus = true;
       trigger.focus({ preventScroll: true });
