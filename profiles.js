@@ -153,8 +153,8 @@ window.TRADEX_PROFILES = {
   },
   "lorela-picari": {
     "bio": {
-      "en": "I build bridges between business and technology, languages, markets and the people who make them work. As a Program Manager in IT & Business Development, I own the lifecycle of system and process improvements, from intake and prioritisation through agile delivery to rollout and user adoption. I lead the development team, report directly to the C-suite, and make sure every system we build solves a real operational problem.",
-      "de": "Ich baue Brücken zwischen Geschäft und Technologie, Sprachen, Märkten und den Menschen, die sie zum Funktionieren bringen. Als Program Manager im Bereich IT & Business Development verantworte ich den Lebenszyklus von System- und Prozessverbesserungen, von der Aufnahme und Priorisierung über die agile Umsetzung bis zur Einführung und Akzeptanz durch die Nutzer. Ich leite das Entwicklungsteam, berichte direkt an die Geschäftsleitung und stelle sicher, dass jedes von uns entwickelte System ein konkretes operatives Problem löst."
+      "en": "I build bridges between business and technology, languages, markets and the people who make them work. As a Programme Manager in IT & Business Development, I own the lifecycle of system and process improvements, from intake and prioritisation through agile delivery to rollout and user adoption. I lead the development team, report directly to the C-suite, and make sure every system we build solves a real operational problem.",
+      "de": "Ich baue Brücken zwischen Geschäft und Technologie, Sprachen, Märkten und den Menschen, die sie zum Funktionieren bringen. Als Programme Manager im Bereich IT & Business Development verantworte ich den Lebenszyklus von System- und Prozessverbesserungen, von der Aufnahme und Priorisierung über die agile Umsetzung bis zur Einführung und Akzeptanz durch die Nutzer. Ich leite das Entwicklungsteam, berichte direkt an die Geschäftsleitung und stelle sicher, dass jedes von uns entwickelte System ein konkretes operatives Problem löst."
     },
     "focus": {
       "en": "IT & Business Development · Programme management",

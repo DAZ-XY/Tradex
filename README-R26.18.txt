@@ -1,0 +1,1 @@
+R26.18: remove section navigation divider; retain opening intro. Left-align process outcomes; simplify compound labels; team order and language flags with initials; updated Iris portrait and Video5; circular touch swipes; dismiss-only outside profile tap.

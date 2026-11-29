@@ -39,6 +39,7 @@
   let frame = 0;
   let videoPath = '';
   let activeProfile = null;
+  let dismissProfileClick = false;
   let ignoreProfileFocus = false;
   let currentNav = '';
   let lastArea = 100000;
@@ -514,6 +515,12 @@
         list.className = 'language-list';
         list.setAttribute('aria-label', 'Languages');
         list.dataset.deLabel = 'Sprachen';
+        const heading = document.createElement('li');
+        heading.className = 'language-list-heading';
+        heading.textContent = 'Languages:';
+        localiseInline(heading, 'Sprachen:');
+        heading.setAttribute('aria-hidden', 'true');
+        list.append(heading);
         for (const code of datum.languages) {
           if (!flags[code]) continue;
           const li = document.createElement('li');
@@ -525,7 +532,11 @@
           label.className = 'sr-only';
           label.textContent = languages[code][0];
           localiseInline(label, languages[code][1]);
-          li.append(flag, label);
+          const initials = document.createElement('span');
+          initials.className = 'language-initials';
+          initials.textContent = code.toUpperCase();
+          initials.setAttribute('aria-hidden', 'true');
+          li.append(flag, initials, label);
           list.append(li);
         }
         panel.append(list);
@@ -542,15 +553,19 @@
       if (contacts.childElementCount) panel.append(contacts);
       trigger.hidden = false;
       const record = { person, trigger, panel };
+      const close = document.createElement('button');
+      close.type = 'button'; close.className = 'mobile-profile-close'; close.textContent = '×';
+      close.setAttribute('aria-label','Close profile'); close.dataset.deLabel = 'Profil schließen';
+      close.addEventListener('click', () => closeProfile(true)); panel.prepend(close);
       let pressType = '';
       portrait.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse' || (event.pointerType === 'pen' && event.buttons === 0)) openProfile(record);
+        if (!mobileFlow.matches && (event.pointerType === 'mouse' || (event.pointerType === 'pen' && event.buttons === 0))) openProfile(record);
       });
       portrait.addEventListener('pointerleave', event => {
-        if (event.pointerType !== 'touch' && activeProfile === record) closeProfile();
+        if (!mobileFlow.matches && event.pointerType !== 'touch' && activeProfile === record) closeProfile();
       });
       trigger.addEventListener('focus', () => {
-        if (!ignoreProfileFocus && trigger.matches(':focus-visible')) openProfile(record);
+        if (!mobileFlow.matches && !ignoreProfileFocus && trigger.matches(':focus-visible')) openProfile(record);
       });
       trigger.addEventListener('pointerdown', event => { pressType = event.pointerType; });
       trigger.addEventListener('click', event => {
@@ -577,13 +592,23 @@
     record.panel.inert = false;
     record.person.classList.add('is-expanded');
     record.trigger.setAttribute('aria-expanded', 'true');
-    if (mobileFlow.matches) requestAnimationFrame(measureMotion);
+    if (mobileFlow.matches) {
+      if (typeof record.panel.showPopover === 'function') {
+        record.panel.setAttribute('popover','manual');
+        if (!record.panel.matches(':popover-open')) record.panel.showPopover();
+      } else {
+        const x = record.person.getBoundingClientRect().left;
+        record.panel.style.left = `${Math.min(0, innerWidth-16-x-Math.min(innerWidth-32,520))}px`;
+      }
+    }
   }
 
   function closeProfile(restoreFocus = false) {
     if (!activeProfile) return;
     const { panel, person, trigger } = activeProfile;
     activeProfile = null;
+    if (panel.hasAttribute('popover')) { if (panel.matches(':popover-open')) panel.hidePopover(); panel.removeAttribute('popover'); }
+    panel.style.removeProperty('left');
     panel.inert = true;
     person.classList.remove('is-expanded');
     trigger.setAttribute('aria-expanded', 'false');
@@ -673,7 +698,7 @@
       if (location.hash !== navLink.hash) history.pushState(null, '', navLink.hash);
       goToSection(destination, true);
     };
-    if (!window.tradexApprovedNavigate?.(destination, jump)) jump();
+    jump();
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
@@ -683,9 +708,26 @@
       menu.focus();
     }
   });
+  // A tap outside an open mobile profile dismisses it only; it must not activate the underlying photo.
+  document.addEventListener('pointerdown', event => {
+    dismissProfileClick = false;
+    if (mobileFlow.matches && activeProfile && !activeProfile.panel.contains(event.target)) {
+      dismissProfileClick = true;
+      closeProfile();
+    }
+  }, true);
+  document.addEventListener('click', event => {
+    if (!mobileFlow.matches) return;
+    if ((dismissProfileClick && event.detail !== 0) || (activeProfile && !activeProfile.panel.contains(event.target))) {
+      dismissProfileClick = false;
+      closeProfile();
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
   document.addEventListener('pointerdown', event => {
     if (!header.contains(event.target)) setMenu(false);
-    if (activeProfile && !activeProfile.person.contains(event.target)) closeProfile();
+    if (activeProfile && !activeProfile.person.contains(event.target) && !mobileFlow.matches) closeProfile();
   });
   compactNav.addEventListener('change', () => setMenu(false));
 
@@ -712,6 +754,8 @@
     if (!event.persisted && !restoreNativeScroll && location.hash) restoreSectionFromHash();
   });
   window.addEventListener('scroll', schedule, { passive:true });
+  window.addEventListener('scroll', () => { if (mobileFlow.matches && activeProfile) closeProfile(); }, {passive:true});
+  mobileFlow.addEventListener('change', () => closeProfile());
   window.addEventListener('resize', measureMotion, { passive:true });
   reduceMotion.addEventListener('change', () => { measureMotion(); });
   if (document.fonts) document.fonts.ready.then(() => {

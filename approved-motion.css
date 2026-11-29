@@ -14,15 +14,6 @@
 
 
 
-.approved-cut { position: fixed; inset: 0; z-index: 38; overflow: hidden; visibility: hidden; pointer-events: none; }
-.approved-cut.approved-active { visibility: visible; }
-.approved-cut-half { position: absolute; inset: 0; background: linear-gradient(137deg,var(--midnight),var(--midnight-surface) 68%,var(--deep-navy)); }
-.approved-cut-half:first-child { clip-path: polygon(0 0,67% 0,33% 100%,0 100%); }
-.approved-cut-half:nth-child(2) { clip-path: polygon(67% 0,100% 0,100% 100%,33% 100%); }
-.approved-cut-half img {
-  position: absolute; top: 50%; left: 50%; width: clamp(170px,36vw,430px);
-  height: auto; transform: translate(-50%,-50%);
-}
 .fx-13 .future-year { rotate: var(--year-rotate,0deg); scale: var(--year-scale,1); transform: translate3d(var(--year-x,0px),var(--year-y,0px),0); transform-origin: left center; filter: drop-shadow(var(--year-shadow,0px) 8px 0 color-mix(in srgb,var(--editorial-cyan) 31.8%,transparent)); }
 .fx-13 .future-stage { overflow: clip; }
 

@@ -203,3 +203,50 @@
 
 /* Allow these four revised floating biographies to fit their content at compact widths. */
 #team.fixed-section :is([data-person="fabio-nascimento"],[data-person="juha-matti-raukola"],[data-person="paulo-guerra"],[data-person="lorela-picari"]) .inline-profile {max-height:none;overflow:visible;}
+
+/* R26.18: team order, language clarity and left-aligned stage outcomes. */
+#services .process-summary, #services .process-summary .process-note { text-align:left; justify-items:start; }
+#services .process-summary .process-note strong { text-align:left; justify-self:start; width:100%; }
+#team.fixed-section .language-list { align-items:center; gap:4px 6px; }
+#team.fixed-section .language-list .language-list-heading { background:none; padding:0; font-weight:600; }
+#team .language-initials { font-weight:550; font-size:.94em; }
+#team.fixed-section .team-groups { grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; row-gap:clamp(12px,2vw,28px); }
+#team.fixed-section .department, #team.fixed-section .department .dept-grid { display:contents!important; }
+#team.fixed-section .department-label { position:relative; margin:0; padding-bottom:0; }
+#team.fixed-section #sales-title { grid-row:1; grid-column:1/4; }
+#team.fixed-section #backoffice-title { grid-row:1; grid-column:4; }
+#team.fixed-section #management-title { grid-row:5; grid-column:1/-1; }
+#team.fixed-section [data-person="fabio-nascimento"] { grid-row:2; grid-column:1; }
+#team.fixed-section [data-person="juha-matti-raukola"] { grid-row:2; grid-column:2; }
+#team.fixed-section [data-person="iris-nascimento"] { grid-row:2; grid-column:3; }
+#team.fixed-section [data-person="pedro-oliveira"] { grid-row:2; grid-column:4; }
+#team.fixed-section [data-person="paulo-guerra"] { grid-row:3; grid-column:1; }
+#team.fixed-section [data-person="veronika-anzeneder"] { grid-row:3; grid-column:2; }
+#team.fixed-section [data-person="julia-neudecker"] { grid-row:3; grid-column:3; }
+#team.fixed-section [data-person="cristian-zorila"] { grid-row:3; grid-column:4; }
+#team.fixed-section [data-person="lorela-picari"] { grid-row:4; grid-column:1; }
+#team.fixed-section [data-person="pedro-nunes"] { grid-row:4; grid-column:2; }
+#team.fixed-section [data-person="alexander-denk"] { grid-row:4; grid-column:3; }
+#team.fixed-section [data-person="marcel-hein"] { grid-row:6; grid-column:1; }
+#team.fixed-section [data-person="kim-staats"] { grid-row:6; grid-column:2; }
+#team.fixed-section [data-person="stephan-eckhart"] { grid-row:6; grid-column:3; }
+@media(max-width:759px), (max-width:900px) and (pointer:fine) {
+ #team.fixed-section .team-groups { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px; row-gap:18px; }
+ #team.fixed-section #sales-title { grid-row:1; grid-column:1/-1; }
+ #team.fixed-section #backoffice-title { grid-row:3; grid-column:2; }
+ #team.fixed-section #management-title { grid-row:9; grid-column:1/-1; }
+ #team.fixed-section [data-person="fabio-nascimento"] { grid-row:2; grid-column:1; }
+ #team.fixed-section [data-person="juha-matti-raukola"] { grid-row:2; grid-column:2; }
+ #team.fixed-section [data-person="iris-nascimento"] { grid-row:4; grid-column:1; }
+ #team.fixed-section [data-person="pedro-oliveira"] { grid-row:4; grid-column:2; }
+ #team.fixed-section [data-person="paulo-guerra"] { grid-row:5; grid-column:1; }
+ #team.fixed-section [data-person="veronika-anzeneder"] { grid-row:5; grid-column:2; }
+ #team.fixed-section [data-person="julia-neudecker"] { grid-row:6; grid-column:1; }
+ #team.fixed-section [data-person="cristian-zorila"] { grid-row:6; grid-column:2; }
+ #team.fixed-section [data-person="lorela-picari"] { grid-row:7; grid-column:1; }
+ #team.fixed-section [data-person="pedro-nunes"] { grid-row:7; grid-column:2; }
+ #team.fixed-section [data-person="alexander-denk"] { grid-row:8; grid-column:1; }
+ #team.fixed-section [data-person="marcel-hein"] { grid-row:10; grid-column:1; }
+ #team.fixed-section [data-person="kim-staats"] { grid-row:10; grid-column:2; }
+ #team.fixed-section [data-person="stephan-eckhart"] { grid-row:11; grid-column:1; }
+}

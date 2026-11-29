@@ -96,53 +96,6 @@
     tide.forEach(layer => observer.observe(layer));
   }
 
-  const cut = $('.approved-cut');
-  const halves = $$('.approved-cut-half', cut);
-  let cutState;
-  function finishCut() {
-    const state = cutState;
-    if (!state) return;
-    cutState = null;
-    if (!state.jumped) state.jump();
-    state.running.forEach(animation => animation.cancel());
-    cut.classList.remove('approved-active');
-  }
-  async function cutTo(jump) {
-    if (!canAnimate()) {
-      jump();
-      return;
-    }
-    if (cutState) finishCut();
-    const state = { jump, jumped: false, running: [] };
-    cutState = state;
-    cut.classList.add('approved-active');
-    const playCurtains = (entering, duration) => {
-      const running = halves.map((panel, i) => {
-        const away = `translate3d(${i ? 105 : -105}%,${i ? -6 : 6}%,0)`;
-        return panel.animate(entering ? [ {transform:away}, {transform:'none'} ] : [ {transform:'none'}, {transform:away} ],
-          {duration, easing:'cubic-bezier(.64,.02,.22,1)', fill:'both'});
-      });
-      state.running.push(...running);
-      return Promise.allSettled(running.map(animation => animation.finished));
-    };
-    await playCurtains(true, 320);
-    if (cutState !== state) return;
-    state.jumped = true;
-    jump();
-    await new Promise(resolve => setTimeout(resolve, 105));
-    if (cutState !== state) return;
-    await playCurtains(false, 390);
-    if (cutState === state) finishCut();
-  }
-  window.tradexApprovedNavigate = (destination, jump) => {
-    if (!canAnimate() || destination.id === 'main' || Math.abs(destination.getBoundingClientRect().top) < 120) return false;
-    void cutTo(jump);
-    return true;
-  };
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && cutState) finishCut();
-  });
-
   const year = $('.future-year');
   const yearStage = $('#coming');
   let scrollFrame = 0;
@@ -178,13 +131,12 @@
   reduce.addEventListener('change', () => {
     if (reduce.matches) {
       cancelFlight();
-      finishCut();
       closing.classList.add('approved-assembled');
     }
     queueScrub();
   });
 
-  const effects = ["02", "05", "13", "16", "22", "23", "24", "27", "34", "37", "38", "41", "43", "44", "46", "47", "48", "50", "52", "53"];
+  const effects = ["02", "13", "16", "22", "23", "24", "27", "34", "37", "38", "41", "43", "44", "46", "47", "48", "50", "52", "53"];
   root.dataset.approvedMotion = effects.join(' ');
   root.classList.add(...effects.map(id => `fx-${id}`));
   if (!Element.prototype.animate) root.classList.remove('approved-closing-observed');

@@ -34,7 +34,7 @@
 
   const accentLines = new Map([...teamHeadings, ...roadmap].map(node => {
     const department = node.matches('.department-label');
-    const line = layer(department ? node.parentElement : node, 'approved-accent-line');
+    const line = layer(node, 'approved-accent-line');
     line.dataset.accent = department ? '43' : '44';
     return [node, line];
   }));

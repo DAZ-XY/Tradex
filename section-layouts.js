@@ -20,11 +20,11 @@
       : story.slides[index].getBoundingClientRect().top + scrollY - header.offsetHeight - 17;
   }
 
-  function activate(story,index) {
+  function activate(story,index,direction = 0) {
     if (story.active === index) return;
     const old = story.active;
     story.active = index;
-    story.section.toggleAttribute('data-reverse', old > index);
+    story.section.toggleAttribute('data-reverse', direction ? direction < 0 : old > index);
     const focus = document.activeElement;
     if (story.sticky && old >= 0 && story.slides[old].contains(focus)) {
       story.links.find(link => Number(link.dataset.storySelect) === index && link.getClientRects().length)?.focus({preventScroll:true});
@@ -118,9 +118,9 @@
     if (!frame) frame = requestAnimationFrame(paint);
   }
 
-  function go(story, index) {
+  function go(story, index, direction = 0) {
     if (story.mobile) {
-      activate(story,index);
+      activate(story,index,direction);
       story.section.style.setProperty('--studio-phase',(index / Math.max(1,story.slides.length-1)).toFixed(3));
       return;
     }
@@ -158,6 +158,25 @@
     }
   }
 
+  // Horizontal gestures select a stage only in touch layouts. Vertical scrolling stays native.
+  for (const story of stories.filter(s => ['company','ecosystem','services','purchasing'].includes(s.section.id))) {
+    const surface = story.section.querySelector('.studio-slides');
+    let gesture = null;
+    surface.addEventListener('touchstart', event => {
+      if (!story.mobile || event.touches.length !== 1 || event.target.closest('a,button,input,select,textarea')) { gesture = null; return; }
+      const t = event.touches[0]; gesture = {x:t.clientX,y:t.clientY,id:t.identifier};
+    }, {passive:true});
+    surface.addEventListener('touchcancel', () => { gesture = null; }, {passive:true});
+    surface.addEventListener('touchend', event => {
+      if (!gesture || !story.mobile) return;
+      const t = [...event.changedTouches].find(t => t.identifier === gesture.id);
+      const dx = t ? t.clientX-gesture.x : 0, dy = t ? t.clientY-gesture.y : 0;
+      gesture = null;
+      if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy)*1.5) return;
+      const index = (story.active + (dx < 0 ? 1 : -1) + story.slides.length) % story.slides.length;
+      go(story,index,dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
   layout();
   const initial = document.getElementById(location.hash.slice(1));
   const to = initial && window.tradexStudioAnchor(initial);
