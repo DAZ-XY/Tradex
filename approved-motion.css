@@ -16,14 +16,14 @@
 
 .approved-cut { position: fixed; inset: 0; z-index: 38; overflow: hidden; visibility: hidden; pointer-events: none; }
 .approved-cut.approved-active { visibility: visible; }
-.approved-cut-half { position: absolute; inset: 0; background: linear-gradient(137deg,#071324,#0d2946 68%,#153456); }
+.approved-cut-half { position: absolute; inset: 0; background: linear-gradient(137deg,var(--midnight),var(--midnight-surface) 68%,var(--deep-navy)); }
 .approved-cut-half:first-child { clip-path: polygon(0 0,67% 0,33% 100%,0 100%); }
 .approved-cut-half:nth-child(2) { clip-path: polygon(67% 0,100% 0,100% 100%,33% 100%); }
 .approved-cut-half img {
   position: absolute; top: 50%; left: 50%; width: clamp(170px,36vw,430px);
   height: auto; transform: translate(-50%,-50%);
 }
-.fx-13 .future-year { rotate: var(--year-rotate,0deg); scale: var(--year-scale,1); transform: translate3d(var(--year-x,0px),var(--year-y,0px),0); transform-origin: left center; filter: drop-shadow(var(--year-shadow,0px) 8px 0 #02bce951); }
+.fx-13 .future-year { rotate: var(--year-rotate,0deg); scale: var(--year-scale,1); transform: translate3d(var(--year-x,0px),var(--year-y,0px),0); transform-origin: left center; filter: drop-shadow(var(--year-shadow,0px) 8px 0 color-mix(in srgb,var(--editorial-cyan) 31.8%,transparent)); }
 .fx-13 .future-stage { overflow: clip; }
 
 .approved-closing-mark {
@@ -63,14 +63,14 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   filter:brightness(.55) saturate(.58);
 }
 .fx-24 .ecosystem .audience-object {
-  background-image:radial-gradient(ellipse at 37% 23%, #21658b96, transparent 78%);
-  box-shadow:0 18px 42px #0105137d;
+  background-image:radial-gradient(ellipse at 37% 23%, color-mix(in srgb,var(--brand-accent) 58.8%,transparent), transparent 78%);
+  box-shadow:0 18px 42px color-mix(in srgb,var(--core-navy) 49%,transparent);
   transition:filter 360ms var(--approved-ease);
 }
 
 .fx-27 .portrait-display::before {
   content:""; position:absolute; z-index:1; inset:0; pointer-events:none;
-  background:radial-gradient(ellipse at var(--approved-pointer-x,50%) var(--approved-pointer-y,42%),#f4f9ff58 2%,#56a3ca21 32%,#02182b70 85%);
+  background:radial-gradient(ellipse at var(--approved-pointer-x,50%) var(--approved-pointer-y,42%),color-mix(in srgb,var(--white) 34.5%,transparent) 2%,color-mix(in srgb,var(--selected) 12.9%,transparent) 32%,color-mix(in srgb,var(--core-navy) 43.9%,transparent) 85%);
   mix-blend-mode:soft-light; opacity:.56; transition:opacity 300ms ease;
 }
 .fx-27 .portrait-display:is(:focus-within,.approved-pointer-in)::before { opacity:1; }
@@ -96,7 +96,7 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   inset:0;
   opacity:0;
   pointer-events:none;
-  box-shadow:0 16px 26px #1d4d733f,inset 0 0 0 1px #67b6d36b;
+  box-shadow:0 16px 26px color-mix(in srgb,var(--deep-navy) 24.7%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--editorial-cyan) 42%,transparent);
 }
 
 .fx-43 .department,.fx-44 .future-features article { position:relative; }
@@ -108,9 +108,9 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   width:100%;
   pointer-events:none;
   transform-origin:left;
-  background:linear-gradient(90deg,#55d7ed,#55d7ed36 79%,transparent);
+  background:linear-gradient(90deg,var(--editorial-cyan),color-mix(in srgb,var(--editorial-cyan) 21.2%,transparent) 79%,transparent);
 }
-.fx-43 [data-accent="43"] { background:linear-gradient(90deg,#00628f,#72b7cd 54%,transparent); }
+.fx-43 [data-accent="43"] { background:linear-gradient(90deg,var(--light-action),var(--brand-accent) 54%,transparent); }
 .fx-44 .future-features article:nth-child(2) .approved-accent-line { transform-origin:right; }
 
 .fx-47 .orbit-art .approved-spokes {
@@ -120,12 +120,12 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   pointer-events:none;
   transform:rotate(var(--orbit-angle,0deg));
 }
-.approved-spokes path { fill:none; stroke:#8ed9ec9c; stroke-width:.72; stroke-dasharray:1; stroke-dashoffset:1; }
+.approved-spokes path { fill:none; stroke:color-mix(in srgb,var(--editorial-cyan) 61.2%,transparent); stroke-width:.72; stroke-dasharray:1; stroke-dashoffset:1; }
 
 @supports (background-clip: text) {
   .fx-48 #hero-title span:last-child {
     color: transparent;
-    background-image: linear-gradient(108deg,#3bd5f2 44%,#e0fcff 49%,#3bd5f2 54%);
+    background-image: linear-gradient(108deg,var(--selected) 44%,var(--white) 49%,var(--selected) 54%);
     background-size: 270% 100%;
     background-position: -12% 0;
     background-clip: text;
@@ -133,7 +133,7 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
 }
 
 .fx-50 .deck-spines button {
-  background-image: linear-gradient(90deg,#55d7ed66,#b8f5ff);
+  background-image: linear-gradient(90deg,color-mix(in srgb,var(--editorial-cyan) 40%,transparent),var(--selected));
   background-position: left bottom;
   background-repeat: no-repeat;
   background-size: 0 2px;
@@ -145,7 +145,7 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   inset:12px auto 12px 0;
   width:2px;
   transform-origin:top;
-  background:linear-gradient(180deg,#a7ecfc,#2a9dc224);
+  background:linear-gradient(180deg,var(--selected),color-mix(in srgb,var(--brand-accent) 14.1%,transparent));
   opacity:.45;
   pointer-events:none;
 }
@@ -160,16 +160,16 @@ html:not(.fx-16) .approved-closing-mark { display: none; }
   height:1px;
   pointer-events:none;
   transform-origin:left;
-  background:linear-gradient(90deg,#70dcec,transparent);
+  background:linear-gradient(90deg,var(--editorial-cyan),transparent);
 }
-.fx-52 .data-price .approved-data-rule { background:linear-gradient(90deg,#087da8,transparent); }
+.fx-52 .data-price .approved-data-rule { background:linear-gradient(90deg,var(--brand-accent),transparent); }
 
 .fx-53 .approved-yard-light {
   position:absolute;
   display:block;
   inset:0 -25%;
   z-index:1;
-  background:linear-gradient(109deg,transparent 34%,#b9e9fd38 49%,#7bcbe223 58%,transparent 69%);
+  background:linear-gradient(109deg,transparent 34%,color-mix(in srgb,var(--selected) 22%,transparent) 49%,color-mix(in srgb,var(--editorial-cyan) 13.7%,transparent) 58%,transparent 69%);
   transform:translateX(var(--yard-light-angle,0%));
   opacity:var(--yard-light-opacity,0);
   mix-blend-mode:screen;

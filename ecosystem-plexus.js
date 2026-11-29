@@ -52,7 +52,10 @@
     let w = 0, h = 0, dpr = 1, frame = 0, last = 0, time = 0, visible = false;
     let active = 0, magnets = [], power = labels.map((_, i) => i === 0 ? 1 : 0);
 
-    const isDark = () => mode === 'hero' || root.closest('section')?.matches('[data-section-background="graphite"],[data-section-background="midnight"]') || (document.documentElement.dataset.studioPalette === 'graphite' && !root.closest('#ecosystem')?.matches('[data-section-background="porcelain"],[data-section-background="mist"]'));
+    const isDark = () => mode === 'hero';
+    const colours = getComputedStyle(document.documentElement);
+    const rgbToken = name => { const hex = colours.getPropertyValue(name).trim().replace('#',''); return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)).join(','); };
+    const cyan = rgbToken('--editorial-cyan'), blue = rgbToken('--brand-accent'), highlight = rgbToken('--selected');
 
     function measureMagnets() {
       const box = root.getBoundingClientRect();
@@ -160,8 +163,8 @@
         const depth = (z + 1) / 2;
         const alpha = mode === 'hero' ? (.045 + depth * .08) : ((dark ? .10 : .08) + depth * (dark ? .18 : .14));
         ctx.strokeStyle = mode === 'hero'
-          ? `rgba(${dark ? '106,216,240' : '21,131,157'},${alpha})`
-          : `rgba(${dark ? '66,185,213' : '20,126,153'},${alpha})`;
+          ? `rgba(${dark ? highlight : blue},${alpha})`
+          : `rgba(${dark ? cyan : blue},${alpha})`;
         ctx.lineWidth = mode === 'hero' ? (.45 + depth * .16) : (.5 + depth * .24);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
@@ -171,8 +174,8 @@
         const ctx = fc ? (p.z > .25 ? fc : bc) : bc;
         const alpha = mode === 'hero' ? (.11 + depth * .16) : (.30 + depth * .43);
         ctx.fillStyle = p.bright > .86
-          ? `rgba(0,${dark ? 224 : 170},${dark ? 245 : 198},${alpha})`
-          : `rgba(${dark ? '72,163,190' : '24,119,149'},${alpha})`;
+          ? `rgba(${dark ? highlight : cyan},${alpha})`
+          : `rgba(${dark ? cyan : blue},${alpha})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (mode === 'hero' ? (.46 + depth * .3) : (.64 + depth * .56)), 0, Math.PI * 2); ctx.fill();
       }
     }

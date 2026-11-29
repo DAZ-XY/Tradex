@@ -66,13 +66,15 @@
   const tideSites = [
     [hero, [[0, 3, 14, 38, -7, .24]]],
     [$('#company .studio-pin'), [[4, 97, 14, 25, 34, .18], [3, 91, 95, 31, -11, .16]]],
-    [$('.ecosystem-stage'), [[2, 102, 31, 31, 21, .20], [1, 9, 83, 30, -24, .18]]],
-    [$('.compound-stage'), [[5, 98, 0, 30, -28, .25], [3, -1, 95, 44, 21, .18]]],
-    [$('.purchase-stage'), [[2, 100, 6, 29, -18, .14], [3, 2, 95, 25, 9, .19]]],
+    [$('#ecosystem .studio-pin'), [[2, 102, 31, 31, 21, .20], [1, 9, 83, 30, -24, .18]]],
+    [$('#services .studio-pin'), [[2, 101, 18, 27, 16, .17], [0, 2, 88, 24, -21, .14]]],
+    [$('#data-and-people .studio-pin'), [[4, 99, 12, 28, -14, .16], [1, 1, 92, 25, 22, .15]]],
+    [$('.compound-frame'), [[5, 98, 0, 30, -28, .25], [3, -1, 95, 44, 21, .18]]],
+    [$('#purchasing .studio-pin'), [[2, 100, 6, 29, -18, .14], [3, 2, 95, 25, 9, .19]]],
     [$('.future-stage'), [[4, 99, 5, 39, 11, .23], [0, -2, 86, 25, 9, .19]]],
     [$('#team'), [[5, -2, 16, 24, -17, .13], [1, 103, 64, 29, 16, .12]]],
   ];
-  const tide = tideSites.map(([section, settings]) => {
+  const tide = tideSites.filter(([section]) => section).map(([section, settings]) => {
     const layer = document.createElement('div');
     layer.className = 'approved-tide';
     layer.setAttribute('aria-hidden', 'true');

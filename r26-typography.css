@@ -15,7 +15,7 @@
  --label-tracking:.085em;
 }
 /* Heading tiers, including studio sections whose original selectors had font shorthands. */
-h2,.studio-heading h2,.studio-panel-head h2 {font-family:var(--headline-font);font-weight:600;line-height:1.08;letter-spacing:-.026em;}
+h2,.studio-heading h2 {font-family:var(--headline-font);font-weight:600;line-height:1.08;letter-spacing:-.026em;}
 :is(#compound-title,#purchase-title,#coming-title,#team-title) {--heading:var(--headline-font);--heading-weight:600;}
 .hero #hero-title {--hero-size:clamp(28px,3.99vw,58px);font-family:var(--headline-font);font-weight:600;line-height:1.02;letter-spacing:-.029em;}
 #company-title,#decision-title,#service-heading {font-size:clamp(30px,3.65vw,52px);}

@@ -18,7 +18,7 @@
   const heroSummary = by('.hero-summary');
   const heroMedia = by('.hero-media');
   const heroVideo = by('#hero-video');
-  const desktopPoster = heroVideo.getAttribute('poster');
+  const desktopPoster = heroVideo.getAttribute('poster') || '';
   const compoundVideo = by('#compound-video');
   const compoundFrame = by('.compound-frame');
   const playingVideos = new WeakSet();
@@ -66,7 +66,7 @@
     const { enabled, mobile, mp4, mobilePoster } = config.media.hero;
     const compact = mobileHero.matches;
     const poster = compact && mobilePoster ? mobilePoster : desktopPoster;
-    if (heroVideo.getAttribute('poster') !== poster) heroVideo.setAttribute('poster', poster);
+    if (poster && heroVideo.getAttribute('poster') !== poster) heroVideo.setAttribute('poster', poster);
     const path = compact && mobile ? mobile : mp4;
     if (!path || path === videoPath || reduceMotion.matches || !enabled) return;
 
@@ -82,7 +82,7 @@
         }
       }, { once:true });
     }
-    heroVideo.setAttribute('src', path);
+    if (heroVideo.getAttribute('src') !== path) heroVideo.setAttribute('src', path);
   }
 
   function updatePlayback(video, mediaVisible) {
@@ -213,7 +213,9 @@
   }
 
   function updateHero(progress, pinned, y, top, bottom) {
-    const departure = pinned ? smooth(ramp(progress, 0, settings.heroClearAt)) : 0;
+    const initialFlow = !pinned && !reduceMotion.matches;
+    const heroProgress = initialFlow ? clamp((y - top) / Math.max(1, viewHeight * .9)) : progress;
+    const departure = reduceMotion.matches ? 0 : smooth(ramp(heroProgress, 0, settings.heroClearAt));
     const headlineProgress = smooth(ramp(progress, .055, .44));
     const headlineTarget = mobileHero.matches ? 0 : alignedHeadlineOffset;
     const headlineOffset = pinned
@@ -224,7 +226,7 @@
     heroStage.style.setProperty('--media-y', `${(-62 * departure).toFixed(2)}%`);
     heroStage.style.setProperty('--headline-y', `${headlineOffset.toFixed(2)}px`);
     heroParts.forEach((part, index) => {
-      const value = pinned ? amountAt(progress, settings.heroStages[index]) : revealInFlow(part);
+      const value = reduceMotion.matches ? 1 : amountAt(heroProgress, settings.heroStages[index]);
       setReveal(part, value);
       const lift = index === 0 ? 18 : 13;
       part.style.setProperty('--summary-lift', `${((1 - value) * (reduceMotion.matches ? 0 : lift)).toFixed(2)}px`);
@@ -435,6 +437,7 @@
   }
 
   const flags = {
+    fi: '<path fill="#fff" d="M0 0h24v15H0z"/><path fill="#003580" d="M0 6h24v3H0zM7 0h3v15H7z"/>',
     de: '<path fill="#ffce00" d="M0 0h24v15H0z"/><path fill="#d00" d="M0 0h24v10H0z"/><path d="M0 0h24v5H0z"/>',
     en: '<path fill="#15316a" d="M0 0h24v15H0z"/><path stroke="#fff" stroke-width="2.6" d="m0 0 24 15m0-15L0 15"/><path stroke="#ce2639" d="m0 0 24 15m0-15L0 15"/><path stroke="#fff" stroke-width="4.2" d="M0 7.5h24M12 0v15"/><path stroke="#ce2639" stroke-width="2.2" d="M0 7.5h24M12 0v15"/>',
     hr: '<path fill="#1547ac" d="M0 0h24v15H0z"/><path fill="#fff" d="M0 0h24v10H0z"/><path fill="#dc2841" d="M0 0h24v5H0z"/><path fill="#d8293e" d="M10 5h4v5h-4z"/><path fill="#fff" d="M10 5h1v1h-1zm2 0h1v1h-1zm-1 1h1v1h-1zm2 0h1v1h-1zm-3 1h1v1h-1zm2 0h1v1h-1z"/>',
@@ -448,6 +451,7 @@
     tr: '<path fill="#d92335" d="M0 0h24v15H0z"/><circle fill="#fff" cx="9" cy="7.5" r="4"/><circle fill="#d92335" cx="10.6" cy="7.5" r="3.2"/><path fill="#fff" d="m15 5.5.6 1.4 1.6.1-1.2 1 .4 1.5-1.4-.8-1.3.8.3-1.5-1.2-1 1.6-.1z"/>',
   };
   const languages = {
+    fi:['Finnish','Finnisch'],
     en: ['English','Englisch'], de:['German','Deutsch'], hr:['Croatian','Kroatisch'],
     it:['Italian','Italienisch'], da:['Danish','Dänisch'], es:['Spanish','Spanisch'],
     pt:['Portuguese','Portugiesisch'], fr:['French','Französisch'], ro:['Romanian','Rumänisch'],
@@ -622,7 +626,7 @@
         const portrait = entry.target;
         const img = by('.portrait-frame img', portrait);
         portraitObserver.unobserve(portrait);
-        img.decode().catch(() => {}).then(() => { portrait.dataset.portraitVisible = ''; });
+        if (img) img.decode().catch(() => {}).then(() => { portrait.dataset.portraitVisible = ''; }); else portrait.dataset.portraitVisible = '';
       }
     }, { rootMargin: '0px 0px 85px 0px', threshold: .08 });
     portraits.forEach((portrait,index) => {

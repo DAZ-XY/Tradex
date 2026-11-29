@@ -3,7 +3,6 @@
   const header = document.querySelector('#header');
   const message = document.getElementById('hero-description');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const flowLayouts = new Set(['folio','timeline','spread','support','roadmap']);
   const stories = [...document.querySelectorAll('.studio-story')].map(section => ({
     section, scene:section.querySelector('.studio-scene'), slides:[...section.querySelectorAll('.studio-slide')],
     links:[...section.querySelectorAll('[data-story-select]')], active:-1, sticky:false, step:0,
@@ -52,7 +51,7 @@
       const valueChainSequence = section.id === 'services' && !reduced.matches;
       const ecosystemSequence = section.id === 'ecosystem' && innerWidth >= 681 && !reduced.matches;
       const fixedSequence = dossierSequence || valueChainSequence || ecosystemSequence;
-      const candidate = fixedSequence || ((innerWidth >= 680 || viewport >= 740) && !flowLayouts.has(section.dataset.layout) && !reduced.matches);
+      const candidate = fixedSequence || ((innerWidth >= 680 || viewport >= 740) && !reduced.matches);
       section.toggleAttribute('data-sticky',candidate);
       const content = Math.ceil(scene.getBoundingClientRect().height);
       story.sticky = candidate && (fixedSequence || content <= viewport - header.offsetHeight + 3);
@@ -93,7 +92,7 @@
       section.style.setProperty('--studio-orbit-angle',`${turn}deg`);
       section.style.setProperty('--studio-orbit-pointer',`${index * 72}deg`);
       section.style.setProperty('--studio-phase',(phase / (slides.length-1)).toFixed(3));
-      const parallax = reduced.matches || root.dataset.studioMotion === 'soft' ? 0 : (phase-index) * 11;
+      const parallax = 0;
       section.style.setProperty('--studio-parallax',`${parallax}%`);
     }
   }

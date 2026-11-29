@@ -1,0 +1,1 @@
+R26.14: Team profiles updated from Staff Presentation Copy in Google Docs and supplied new staff biographies. Three new portraits; Finnish language flag; source public contact details included. Hero: tradex_video4.mov converted to web H.264 MP4, silent, 24.04 s. Existing compound and other assets unchanged. Longer biographies scroll within profile panels.

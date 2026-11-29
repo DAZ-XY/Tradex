@@ -33,34 +33,49 @@
 
 :root {
   color-scheme: dark;
-  /* V3.1 digital and editorial roles */
-  --canvas: #010101;
-  --navy: #050C1E;
-  --raised-dark: #0C203B;
-  --selected-dark: #082838;
-  --dark-control: #526B87;
-  --action: #01F5FF;
-  --selected: #37D8F6;
-  --light-action: #006C94;
-  --action-gradient: linear-gradient(120deg, #18FAFE 0%, #0EF3FC 48%, #05C4F5 100%);
-  --material-gradient: linear-gradient(145deg, var(--raised-dark) 0%, var(--navy) 62%, #000000 100%);
-  --ink: #132C47;
-  --muted-ink: #536D84;
+  /* Official TRADEX colour tokens. Editorial worlds are fixed per section, not themes. */
   --paper: #FFFFFF;
   --ice: #EDF4F8;
-  --white: #FFFFFF;
-  --secondary: #C5D1E0;
-  --muted: #9BAFC6;
-  --dark-rule: #1B3452;
+  --ink: #132C47;
+  --muted-ink: #536D84;
+  --brand-accent: #007EAE;
   --light-rule: #CFDEE9;
-  --midnight-rule: #25445F;
+  --midnight: #030912;
+  --midnight-surface: #0A1B31;
   --off-white: #E8EDF0;
   --mist: #A9BED1;
   --editorial-cyan: #09CCEE;
-  --light-inset: #F0F5F7;
+  --midnight-rule: #25445F;
+  --charcoal: #171C22;
+  --charcoal-surface: #263746;
+  --charcoal-ink: var(--off-white);
+  --charcoal-muted: #B7C2CB;
+  --charcoal-accent: #32D6EC;
+  --charcoal-rule: #435C72;
+  --core-navy: #06152C;
+  --white: var(--paper);
+  --black: #000000;
+  --wordmark-cyan: #06E4FE;
+  --canvas: #010101;
+  --navy: #050C1E;
+  --raised-dark: #0C203B;
+  --deep-navy: #0D1F43;
+  --primary-blue: #184697;
+  --action: #01F5FF;
+  --selected: #37D8F6;
+  --dark-rule: #1B3452;
+  --secondary: #C5D1E0;
+  --muted: #9BAFC6;
+  --light-inset: #F5F7F8;
   --light-ui-ink: #233D54;
   --light-ui-secondary: #526A7E;
-  --light-ui-rule: #DFE8EE;
+  --light-ui-muted: #587084;
+  --light-action: #006C94;
+  --light-ui-rule: var(--light-rule);
+  --selected-dark: var(--raised-dark);
+  --dark-control: var(--charcoal-rule);
+  --action-gradient: linear-gradient(120deg, #18FAFE 0%, #0EF3FC 48%, #05C4F5 100%);
+  --material-gradient: linear-gradient(145deg, var(--raised-dark) 0%, var(--navy) 62%, var(--black) 100%);
   --text: "Satoshi", system-ui, sans-serif;
   --alpino: "Alpino", var(--text);
   --general: "General Sans", var(--text);
@@ -316,7 +331,7 @@ h3 { font-family:var(--heading); font-size:var(--type-feature); font-weight:600;
   inset:0;
   z-index:-1;
   overflow:hidden;
-  background:var(--navy) url("assets/images/hero/hero-poster-r26.webp") 57% 50% / cover no-repeat;
+  background:var(--navy);
   transform:translate3d(0,var(--media-y,0%),0);
   clip-path:inset(0 0 var(--media-clip,0%) 0);
 }
@@ -346,7 +361,7 @@ h3 { font-family:var(--heading); font-size:var(--type-feature); font-weight:600;
   margin-bottom:clamp(12px,1.25vw,20px);
 }
 .hero-slogan { margin-bottom:clamp(13px,1.7vw,25px); color:var(--white); font-weight:640; letter-spacing:.105em; }
-.slogan-accent { color:var(--selected); }
+.slogan-accent { color:var(--editorial-cyan); }
 .hero #hero-title {
   --hero-size:clamp(28px,3.8vw,58px);
   font:670 var(--hero-size)/1.02 var(--alpino);
@@ -1331,7 +1346,7 @@ html[lang="de"] .hero #hero-title { font-size:calc(var(--hero-size) * .9); }
 .company-detail { inset:48% 0 0 61%; border:1px solid var(--midnight-rule); z-index:1; }
 .company-detail img { object-position:55% center; }
 .company-part-1 .scene-tags { position:absolute; inset:auto 40% 4% 0; }
-.company-volume { inset:1% 25% 10% 0; mask-image:linear-gradient(105deg,#000 49%,transparent 98%); }
+.company-volume { inset:1% 25% 10% 0; mask-image:linear-gradient(105deg,var(--black) 49%,transparent 98%); }
 .company-part-2 .exchange-origin { inset:15% auto auto 5%; }
 .company-part-2 .exchange-end { inset:auto 2% 15% auto; background:var(--paper); color:var(--ink); border-color:var(--light-action); }
 .exchange-end span,.exchange-end small { color:var(--light-action); }
@@ -1339,7 +1354,7 @@ html[lang="de"] .hero #hero-title { font-size:calc(var(--hero-size) * .9); }
 .exchange-link i { position:absolute; width:7px; height:7px; border-radius:50%; background:var(--selected); }
 .exchange-link i:first-child { inset:-4px auto auto 0; }
 .exchange-link i:last-child { inset:auto -4px 0 auto; }
-.company-build { inset:8% 5% 9% 11%; mask-image:linear-gradient(110deg,#000 36%,transparent); }
+.company-build { inset:8% 5% 9% 11%; mask-image:linear-gradient(110deg,var(--black) 36%,transparent); }
 .build-price { inset:0 18% auto auto; }
 .build-logistics { inset:34% auto auto 0; }
 .build-documents { inset:39% 0 auto auto; background:var(--paper); color:var(--ink); border-color:var(--light-action); }
@@ -1382,7 +1397,7 @@ html[lang="de"] .hero #hero-title { font-size:calc(var(--hero-size) * .9); }
 .audience-rental .audience-object { background:linear-gradient(155deg,var(--raised-dark),var(--navy) 66%); }
 .audience-suppliers .audience-object { background:var(--navy); border-top-color:var(--editorial-cyan); }
 .audience-professional-buyers .audience-object { background:linear-gradient(105deg,var(--selected-dark),var(--navy)); }
-.audience-image { position:absolute; inset:0 0 0 45%; z-index:-1; opacity:.75; mask-image:linear-gradient(90deg,transparent,#000 68%); }
+.audience-image { position:absolute; inset:0 0 0 45%; z-index:-1; opacity:.75; mask-image:linear-gradient(90deg,transparent,var(--black) 68%); }
 .audience-image img { width:100%; height:100%; object-fit:cover; }
 .audience-dealer-buyers .audience-object::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,var(--navy) 25%,color-mix(in srgb,var(--navy) 70%,transparent) 78%,transparent); }
 .ecosystem.is-pinned .ecosystem-layout {
@@ -1517,8 +1532,8 @@ html[lang="de"] .hero #hero-title { font-size:calc(var(--hero-size) * .9); }
 .compound-frame .compound-stat { grid-row:2 / 4; align-self:end; }
 .compound-content .locations { max-width:450px; }
 .compound-frame::after {
-  background:linear-gradient(0deg,rgb(3 9 18 / 96%),rgb(3 13 25 / 80%) 29%,rgb(3 16 30 / 57%) 61%,rgb(3 16 30 / 31%)),
-    linear-gradient(90deg,rgb(3 9 18 / 43%),transparent 90%);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--midnight) 96%,transparent),color-mix(in srgb,var(--midnight) 80%,transparent) 29%,color-mix(in srgb,var(--midnight-surface) 57%,transparent) 61%,color-mix(in srgb,var(--midnight-surface) 31%,transparent)),
+    linear-gradient(90deg,color-mix(in srgb,var(--midnight) 43%,transparent),transparent 90%);
 }
 
 .purchase-body { gap:clamp(28px,5.15vw,95px); }
@@ -1616,7 +1631,7 @@ html[lang="de"] .hero #hero-title { font-size:calc(var(--hero-size) * .9); }
 }
 
 /* Give each audience's supporting material its own editorial treatment. */
-.rental-photo { inset:24% 0 0 26%; opacity:.41; mask-image:linear-gradient(115deg,transparent 12%,#000 85%); }
+.rental-photo { inset:24% 0 0 26%; opacity:.41; mask-image:linear-gradient(115deg,transparent 12%,var(--black) 85%); }
 .rental-photo img { object-position:68% 58%; }
 .audience-rental .audience-content { background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 86%,transparent),color-mix(in srgb,var(--navy) 38%,transparent)); }
 .audience-suppliers .scene-tags { border-top:1px solid var(--midnight-rule); padding:9px 0 0; }
