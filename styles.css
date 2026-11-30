@@ -1,36 +1,9 @@
 @font-face {
-  font-family: "Alpino";
-  src: url("assets/fonts/Alpino-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "General Sans";
-  src: url("assets/fonts/GeneralSans-Variable.woff2") format("woff2");
-  font-weight: 200 700;
-  font-display: swap;
-}
-@font-face {
   font-family: "Satoshi";
   src: url("assets/fonts/Satoshi-Variable.woff2") format("woff2");
   font-weight: 300 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "Switzer";
-  src: url("assets/fonts/Switzer-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Switzer";
-  src: url("assets/fonts/Switzer-VariableItalic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   /* Official TRADEX colour tokens. Editorial worlds are fixed per section, not themes. */
@@ -77,9 +50,9 @@
   --action-gradient: linear-gradient(120deg, #18FAFE 0%, #0EF3FC 48%, #05C4F5 100%);
   --material-gradient: linear-gradient(145deg, var(--raised-dark) 0%, var(--navy) 62%, var(--black) 100%);
   --text: "Satoshi", system-ui, sans-serif;
-  --alpino: "Alpino", var(--text);
-  --general: "General Sans", var(--text);
-  --ui: "Switzer", var(--text);
+  --alpino: "Satoshi", var(--text);
+  --general: "Satoshi", var(--text);
+  --ui: "Outfit", var(--text);
   --heading: var(--general);
   --heading-weight: 620;
   --body-weight: 400;
